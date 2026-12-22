@@ -1,682 +1,121 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Александра Дунаева — Ваш финансовый директор</title>
-<meta name="description" content="Найдём лучшее решение для вашего бизнеса. Финансы, стратегия, M&A, антикризис — для компаний 50 млн – 2+ млрд ₽. Опыт лидеров рынка.">
-
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-  m[i].l=1*new Date();
-  for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-  k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-  (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-  ym(115163811, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/115163811" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
-
-<meta property="og:type" content="website">
-<meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="Александра Дунаева — Ваш финансовый директор">
-<meta property="og:description" content="Найдём лучшее решение для вашего бизнеса. Финансы, стратегия, M&A, антикризис.">
-<meta property="og:image" content="https://alexandra-dunaeva-consulting.netlify.app/photo.webp">
-<meta property="og:url" content="https://alexandra-dunaeva-consulting.netlify.app">
-
-<link rel="icon" type="image/webp" href="photo.webp">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
-
-<style>
-  :root {
-    --ink: #0f1b2d; --muted: #5a6b82; --accent: #1f6feb; --accent-dark: #1657c0;
-    --accent2: #1a3358; --num: #1f6feb; --tg: #229ED9; --tg-dark: #1b86b8;
-    --bg: #f7f9fc; --card: #ffffff; --border: #e3e9f2;
-    --header-from: #0f1b2d; --header-to: #1a3358;
-    --header-text: #ffffff; --header-sub: #c9d6ea; --header-stat: #9fb3d1;
-  }
-  [data-theme="gallery-pink"] {
-    --ink: #1a1a1a; --muted: #6b6b6b; --accent: #d63384; --accent-dark: #a8256a;
-    --accent2: #1e3a8a; --num: #d63384;
-    --bg: #faf7f2; --card: #ffffff; --border: #ece4d8;
-    --header-from: #faf7f2; --header-to: #faf7f2;
-    --header-text: #1a1a1a; --header-sub: #4a4a4a; --header-stat: #8a7f6f;
-  }
-  [data-theme="dragon"] {
-    --ink: #1a2a1f; --muted: #5a6f62; --accent: #3a6a4a; --accent-dark: #2a4a35;
-    --accent2: #d68a9a; --num: #3a6a4a;
-    --bg: #f0f2eb; --card: #ffffff; --border: #d8e0d0;
-    --header-from: #3a6a4a; --header-to: #2a4a35;
-    --header-text: #ffffff; --header-sub: #d8e0d8; --header-stat: #b0c0b5;
-  }
-  [data-theme="linen-sage"] {
-    --ink: #1f2a1f; --muted: #6b7a6b; --accent: #5a7a5a; --accent-dark: #3a5a3a;
-    --accent2: #8a7a5a; --num: #5a7a5a;
-    --bg: #f7f5f0; --card: #ffffff; --border: #e0dcd0;
-    --header-from: #5a7a5a; --header-to: #3a5a3a;
-    --header-text: #ffffff; --header-sub: #d8e0d8; --header-stat: #b0c0b5;
-  }
-  [data-dark="true"] {
-    --ink: #f5f5f5 !important; --muted: #9a9a9a !important; --bg: #1a1a1a !important;
-    --card: #242424 !important; --border: #333333 !important;
-    --header-from: #1a1a1a !important; --header-to: #242424 !important;
-    --header-text: #f5f5f5 !important; --header-sub: #b0b0b0 !important; --header-stat: #808080 !important;
-  }
-  [data-dark="true"] .topbar { background: rgba(26,26,26,0.95); border-bottom-color: #333; }
-  [data-dark="true"] .brand { color: #f5f5f5; }
-  [data-dark="true"] .hero-text .badge { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); }
-  [data-dark="true"] .hero-photo { border-color: rgba(255,255,255,0.15); }
-  [data-dark="true"] .form-card { background: #242424; color: #f5f5f5; }
-  [data-dark="true"] .form-card input[type="text"],
-  [data-dark="true"] .form-card textarea,
-  [data-dark="true"] .form-card select { background: #1a1a1a; color: #f5f5f5; border-color: #333; }
-  [data-dark="true"] .form-card input[type="text"]:focus,
-  [data-dark="true"] .form-card textarea:focus,
-  [data-dark="true"] .form-card select:focus { background: #1a1a1a; border-color: var(--accent); }
-  [data-dark="true"] .dock { background: rgba(26,26,26,0.96); border-top-color: #333; }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    color: var(--ink); background: var(--bg); line-height: 1.6;
-    -webkit-font-smoothing: antialiased; padding-top: 64px;
-    transition: background 0.3s, color 0.3s;
-  }
-  h1, h2 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; }
-  h3 { font-family: 'Manrope', -apple-system, sans-serif; font-weight: 700; }
-
-  .topbar {
-    position: fixed; top: 0; left: 0; right: 0; height: 64px;
-    background: rgba(255,255,255,0.95);
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
-    z-index: 100; display: flex; align-items: center;
-    transition: box-shadow 0.2s, background 0.3s;
-  }
-  .topbar.scrolled { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
-  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; width: 100%; }
-  .brand { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 17px; color: var(--ink); text-decoration: none; white-space: nowrap; }
-  .nav-desktop { display: flex; gap: 24px; font-size: 14px; }
-  .nav-desktop a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
-  .nav-desktop a:hover { color: var(--accent); }
-  .topbar .btn-tg { background: var(--tg); color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; transition: background 0.2s; white-space: nowrap; }
-  .topbar .btn-tg:hover { background: var(--tg-dark); }
-  @media (max-width: 760px) {
-    .nav-desktop, .topbar .btn-tg, .brand { display: none; }
-  }
-
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
-
-  header#top {
-    position: relative;
-    background: linear-gradient(160deg, var(--header-from) 0%, var(--header-to) 100%);
-    color: var(--header-text);
-    min-height: calc(100vh - 64px);
-    display: flex; align-items: center; overflow: hidden; padding: 48px 0;
-    transition: background 0.3s;
-  }
-  .hero-bg {
-    position: absolute; inset: -20% -10%; z-index: 0;
-    background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.08), transparent 50%),
-                radial-gradient(circle at 70% 80%, rgba(255,255,255,0.05), transparent 50%);
-    pointer-events: none;
-    will-change: transform;
-  }
-  .hero { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 420px; gap: 48px; align-items: center; width: 100%; }
-  .hero-text .badge {
-    display: inline-block; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
-    padding: 6px 14px; border-radius: 999px; font-size: 13px; letter-spacing: 0.02em;
-    margin-bottom: 24px; font-family: 'Manrope', sans-serif;
-  }
-  [data-theme="gallery-pink"] .hero-text .badge { background: rgba(0,0,0,0.06); border-color: rgba(0,0,0,0.15); }
-  .hero-text h1 { font-size: 52px; line-height: 1.08; margin-bottom: 24px; max-width: 600px; }
-  .hero-text .sub { font-size: 18px; color: var(--header-sub); max-width: 520px; margin-bottom: 28px; }
-  .hero-text .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
-  .hero-stats { display: flex; gap: 36px; flex-wrap: wrap; margin-top: 8px; }
-  .hero-stat b { display: block; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; color: var(--header-text); }
-  .hero-stat span { font-size: 13px; color: var(--header-stat); }
-
-  .skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 24px;
-  }
-  .skills span {
-    display: inline-block;
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.25);
-    color: var(--header-text);
-    white-space: nowrap;
-  }
-  [data-theme="gallery-pink"] .skills span {
-    background: rgba(0,0,0,0.05);
-    border-color: rgba(0,0,0,0.15);
-  }
-
-  .hero-photo {
-    width: 100%; aspect-ratio: 3 / 4; overflow: hidden;
-    border: 4px solid rgba(255,255,255,0.2); border-radius: 24px;
-    box-shadow: 0 30px 70px rgba(0,0,0,0.4);
-    will-change: transform, opacity;
-  }
-  [data-theme="gallery-pink"] .hero-photo { border-color: rgba(0,0,0,0.1); box-shadow: 0 20px 50px rgba(0,0,0,0.15); }
-  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; color: transparent; }
-
-  @media (max-width: 760px) {
-    header#top { min-height: auto; padding: 40px 0; }
-    .hero { display: flex; flex-direction: column; gap: 28px; }
-    .hero-photo {
-      order: -1;
-      width: 100%;
-      max-width: 100%;
-      aspect-ratio: 4 / 5;
-      border: none;
-      border-radius: 0;
-      box-shadow: none;
-    }
-    .hero-text { text-align: center; }
-    .hero-text .sub { margin-left: auto; margin-right: auto; }
-    .hero-text .btns { justify-content: center; }
-    .hero-text h1 { font-size: 34px; margin-left: auto; margin-right: auto; }
-    .hero-stats { justify-content: center; gap: 24px; }
-  }
-
-  .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; padding: 14px 26px; border-radius: 10px; font-weight: 600; font-size: 16px; transition: background 0.2s, transform 0.2s, box-shadow 0.2s; border: none; cursor: pointer; }
-  .btn:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
-  .btn:active { transform: translateY(0); }
-  .btn.tg { background: var(--tg); }
-  .btn.tg:hover { background: var(--tg-dark); }
-
-  section { padding: 64px 0; }
-  h2 { font-size: 28px; margin-bottom: 12px; }
-  .lead { color: var(--muted); font-size: 17px; margin-bottom: 32px; max-width: 720px; }
-  .grid { display: grid; gap: 18px; }
-  .grid.two { grid-template-columns: repeat(2, 1fr); }
-  @media (max-width: 760px) { .grid.two { grid-template-columns: 1fr; } }
-
-  .card { background: var(--card); border: none; border-radius: 18px; padding: 28px; box-shadow: 0 2px 12px rgba(15,27,45,0.06); transition: transform 0.2s, box-shadow 0.2s; }
-  .card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(15,27,45,0.12); }
-  .card h3 { font-size: 18px; margin-bottom: 10px; }
-  .card p { color: var(--muted); font-size: 15px; }
-
-  .price-card { display: flex; flex-direction: column; position: relative; padding-top: 32px; }
-  .price-card::before { content: ""; position: absolute; top: 0; left: 28px; right: 28px; height: 4px; border-radius: 0 0 4px 4px; background: var(--accent2); }
-  .price-card .tag { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent2); font-weight: 700; margin-bottom: 10px; }
-  .price-card .amount {
-    font-size: 20px; font-weight: 700; margin: 16px 0 4px;
-    font-family: 'Source Serif 4', Georgia, serif;
-    color: var(--num) !important;
-    text-decoration: none !important;
-  }
-  .price-card .amount * {
-    color: inherit !important;
-    text-decoration: none !important;
-  }
-  .price-card .term { color: var(--muted); font-size: 14px; margin-bottom: 0; }
-
-  .cases { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-  @media (max-width: 760px) { .cases { grid-template-columns: 1fr; } }
-  .case { background: var(--card); border-radius: 18px; padding: 28px; box-shadow: 0 2px 12px rgba(15,27,45,0.06); }
-  .case .num { font-family: 'Source Serif 4', Georgia, serif; font-size: 28px; font-weight: 700; color: var(--num); margin-bottom: 8px; }
-  .case h3 { font-size: 17px; margin-bottom: 8px; }
-  .case p { color: var(--muted); font-size: 15px; }
-
-  ul.checks { list-style: none; }
-  ul.checks li { padding-left: 26px; position: relative; margin-bottom: 12px; color: var(--ink); font-size: 16px; }
-  ul.checks li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
-
-  .cta { background: linear-gradient(160deg, var(--header-from) 0%, var(--header-to) 100%); color: var(--header-text); text-align: center; padding: 64px 0; }
-  .cta h2 { color: var(--header-text); }
-  .cta p { color: var(--header-sub); max-width: 560px; margin: 0 auto 26px; }
-  .contacts { margin-top: 26px; font-size: 15px; color: var(--header-sub); }
-  .contacts a { color: var(--header-text); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.35); }
-  [data-theme="gallery-pink"] .contacts a { border-bottom-color: rgba(0,0,0,0.25); }
-
-  .form-card { background: #fff; color: var(--ink); border-radius: 16px; padding: 32px; max-width: 560px; margin: 34px auto 0; text-align: left; }
-  .form-card h3 { font-size: 20px; margin-bottom: 6px; }
-  .form-card .hint { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
-  .form-card label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
-  .form-card input[type="text"], .form-card textarea, .form-card select {
-    width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px;
-    font-size: 15px; font-family: inherit; margin-bottom: 16px; background: #fbfcfe; color: var(--ink);
-    appearance: none; -webkit-appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%235a6b82' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
-    background-repeat: no-repeat; background-position: right 14px center; padding-right: 38px;
-  }
-  .form-card input[type="text"]:focus, .form-card textarea:focus, .form-card select:focus { outline: none; border-color: var(--accent); background-color: #fff; }
-  .form-card textarea { resize: vertical; min-height: 96px; background-image: none; padding-right: 14px; }
-  .form-card button { width: 100%; background: var(--accent); color: #fff; border: none; padding: 14px; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.2s, transform 0.2s; font-family: inherit; }
-  .form-card button:hover { background: var(--accent-dark); transform: translateY(-2px); }
-  .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--muted); margin-bottom: 18px; font-weight: 400; line-height: 1.5; }
-  .consent input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; flex-shrink: 0; }
-  .consent a { color: var(--accent); }
-  .secret-trap { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; overflow: hidden; }
-
-  #thank-you { display: none; text-align: center; padding: 20px 0; }
-  #thank-you .icon { font-size: 48px; margin-bottom: 12px; }
-  #thank-you h3 { margin-bottom: 8px; }
-  #thank-you p { color: var(--muted); margin-bottom: 16px; }
-  #thank-you a { color: var(--accent); font-weight: 600; text-decoration: none; }
-
-  footer { text-align: center; padding: 28px 0; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); }
-
-  .result-photo { border-radius: 16px; overflow: hidden; margin-bottom: 28px; max-height: 340px; }
-  .result-photo img { width: 100%; height: 100%; object-fit: cover; display: block; color: transparent; will-change: transform, opacity; }
-
-  .dock {
-    display: none; position: fixed; bottom: 0; left: 0; right: 0;
-    background: rgba(255,255,255,0.96);
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    border-top: 1px solid var(--border);
-    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-    gap: 10px; z-index: 90;
-  }
-  .dock a { flex: 1; text-align: center; padding: 12px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; }
-  .dock .dock-main { background: var(--accent); color: #fff; }
-  .dock .dock-tg { flex: 0 0 52px; background: var(--tg); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; }
-  @media (max-width: 760px) { .dock { display: flex; } body { padding-bottom: 80px; } }
-
-  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
-  .reveal.visible { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
-
-  .stagger-card { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
-  .stagger-card.visible { opacity: 1; transform: none; }
-  .stagger-card:nth-child(1) { transition-delay: 0s; }
-  .stagger-card:nth-child(2) { transition-delay: 0.08s; }
-  .stagger-card:nth-child(3) { transition-delay: 0.16s; }
-  .stagger-card:nth-child(4) { transition-delay: 0.24s; }
-  .stagger-card:nth-child(5) { transition-delay: 0.32s; }
-  .stagger-card:nth-child(6) { transition-delay: 0.4s; }
-  .stagger-card:nth-child(7) { transition-delay: 0.48s; }
-  @media (prefers-reduced-motion: reduce) { .stagger-card { opacity: 1; transform: none; transition: none; } }
-
-  .form-reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
-  .form-reveal.visible { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .form-reveal { opacity: 1; transform: none; transition: none; } }
-
-  .photo-fade { opacity: 0; transform: scale(1.05); transition: opacity 0.9s ease, transform 0.9s ease; }
-  .photo-fade.loaded { opacity: 1; transform: scale(1); }
-  @media (prefers-reduced-motion: reduce) { .photo-fade { opacity: 1; transform: none; transition: none; } }
-
-  .to-top {
-    position: fixed; right: 20px; bottom: 90px; width: 48px; height: 48px;
-    border-radius: 50%; background: var(--accent); color: #fff; border: none; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
-    opacity: 0; visibility: hidden; transform: translateY(10px);
-    transition: opacity 0.3s, visibility 0.3s, transform 0.3s, background 0.2s;
-    z-index: 150;
-  }
-  .to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
-  .to-top:hover { background: var(--accent-dark); transform: translateY(-3px); }
-  .to-top svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-  @media (max-width: 760px) { .to-top { bottom: 90px; right: 12px; width: 44px; height: 44px; } }
-
-  .theme-switcher {
-    position: fixed; right: 20px; bottom: 20px; z-index: 200;
-    display: flex; flex-direction: column; gap: 10px;
-    background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
-    padding: 12px; border-radius: 16px;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
-    border: 1px solid var(--border);
-  }
-  .theme-switcher .title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); text-align: center; font-weight: 600; }
-  .theme-switcher .swatches { display: flex; flex-wrap: wrap; gap: 8px; max-width: 168px; }
-  .swatch { width: 32px; height: 32px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: transform 0.2s, border-color 0.2s; padding: 0; }
-  .swatch:hover { transform: scale(1.1); }
-  .swatch.active { border-color: var(--ink); }
-  .swatch[data-theme="blue"] { background: linear-gradient(135deg, #1f6feb 50%, #c9a227 50%); }
-  .swatch[data-theme="gallery-pink"] { background: linear-gradient(135deg, #d63384 50%, #1e3a8a 50%); }
-  .swatch[data-theme="dragon"] { background: linear-gradient(135deg, #3a6a4a 50%, #d68a9a 50%); }
-  .swatch[data-theme="linen-sage"] { background: linear-gradient(135deg, #5a7a5a 50%, #a87a4a 50%); }
-
-  .dark-toggle { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; cursor: pointer; }
-  .dark-toggle input { cursor: pointer; width: 14px; height: 14px; }
-
-  @media (max-width: 760px) { .theme-switcher { bottom: 90px; right: 12px; } }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Александра Дунаева — финансовый директор на аутсорсе</title>
+  <meta name="description" content="Помогаю собственникам разобраться в прибыли, спланировать бюджет и оценить новые проекты. Финансовый директор на аутсорсе и разовые консультации.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Александра Дунаева — финансовый директор на аутсорсе">
+  <meta property="og:description" content="Финансовое планирование, отчётность и сопровождение сделок. Первый разговор — 30 минут бесплатно.">
+  <meta property="og:image" content="https://alexandra-dunaeva-consulting.netlify.app/desk.webp">
+  <meta property="og:url" content="https://alexandra-dunaeva-consulting.netlify.app/">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
 </head>
-<body>
-
-<header class="topbar" id="topbar">
-  <div class="wrap">
-    <a class="brand" href="#top">Александра Дунаева</a>
-    <nav class="nav-desktop">
-      <a href="#tasks">Задачи</a>
-      <a href="#services">Услуги</a>
-      <a href="#result">Что получаете</a>
-      <a href="#cases">Кейсы</a>
-      <a href="#contact">Контакты</a>
-    </nav>
-    <a class="btn-tg" href="https://t.me/Alexandra_Dunaevaa" target="_blank" rel="noopener">Telegram</a>
-  </div>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+  <symbol id="plane" viewBox="0 0 24 24"><path fill="currentColor" d="M21.7 3.8c.65.3.6 1 .47 1.83l-3.1 14c-.24 1.06-.94 1.41-1.83.83l-5.3-3.9-2.56 2.45c-.29.28-.54.5-1.07.5l.42-5.46 9.91-8.8c.44-.39-.11-.61-.69-.22L5.7 12.73.44 11.1c-1.14-.35-1.16-1.13.24-1.68L20 2.03c1.23-.43 1.89.01 1.7 1.77Z" transform="translate(1 1) scale(.96)"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18m-12 5 2 2 4-4"/></g></symbol>
+</svg>
+<header class="wrap header">
+  <a class="brand" href="#top" aria-label="Александра Дунаева, в начало"><img src="assets/mark.svg" alt="" width="62" height="40"></a>
+  <nav id="nav" aria-label="Основная навигация">
+    <a href="#about">Обо мне</a><a href="#experience">Опыт</a><a href="#services">Услуги и цены</a><a href="#contact">Контакты</a>
+  </nav>
+  <a class="telegram" href="https://t.me/Alexandra_Dunaevaa" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#plane"/></svg>Telegram</a>
+  <button class="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
 </header>
-
-<header id="top">
-  <div class="hero-bg" id="hero-bg"></div>
-  <div class="wrap">
-    <div class="hero">
-      <div class="hero-photo">
-        <img src="photo.webp" alt="Александра Дунаева" class="photo-fade">
-      </div>
-      <div class="hero-text">
-        <span class="badge">Ваш финансовый директор</span>
-        <div class="skills">
-          <span>Финансы</span>
-          <span>Бизнес-процессы</span>
-          <span>Стратегия</span>
-          <span>M&A</span>
-          <span>Консалтинг</span>
-          <span>Ликвидация активов</span>
-          <span>Антикризисное управление</span>
-          <span>Управление ДЗО и холдингами</span>
-          <span>Запуск и развитие бизнеса</span>
-        </div>
-        <h1>Найдём лучшее решение для вашего бизнеса</h1>
-        <p class="sub">Помогаю бизнесу с оборотом 50 млн – 2+ млрд ₽ получить уровень корпоративных финансов лидеров рынка — без затрат на штатного финдиректора и команду.</p>
-        <div class="btns">
-          <a class="btn" href="#contact">Бесплатный разбор 30 минут</a>
-          <a class="btn tg" href="https://t.me/Alexandra_Dunaevaa" target="_blank" rel="noopener">Написать в Telegram</a>
-        </div>
-        <div class="hero-stats">
-          <div class="hero-stat"><b>7+ лет</b><span>в корпоративных финансах</span></div>
-          <div class="hero-stat"><b>Сбербанк · ПГК · Ozon · Allergan · Черкизово · Coca-Cola</b><span>опыт в крупных компаниях</span></div>
-        </div>
+<main>
+  <section class="hero wrap" id="about">
+    <div class="intro">
+      <p class="label">Финансовый директор на аутсорсе</p>
+      <h1>Александра<br><span>Дунаева<svg viewBox="0 0 430 35" aria-hidden="true"><path d="M3 30 Q165 -3 395 5 Q428 6 426 12 Q425 16 394 16 Q196 11 7 34 Q0 35 3 30Z"/></svg></span></h1>
+      <p class="lead">Помогаю собственникам понять, где бизнес теряет деньги, какие направления приносят прибыль и&nbsp;куда стоит вкладывать.</p>
+      <div class="actions">
+        <a class="btn" href="#contact"><svg aria-hidden="true"><use href="#calendar"/></svg>Обсудить задачу</a>
+        <span>30 минут бесплатно</span>
       </div>
     </div>
-  </div>
-</header>
-
-<section id="tasks">
-  <div class="wrap">
-    <h2 class="anim-head">С какими задачами ко мне приходят</h2>
-    <p class="lead reveal">Если узнали свою ситуацию — это как раз мой профиль.</p>
-    <div class="grid two">
-      <div class="card stagger-card"><h3>«Отчётность есть, но непонятно, прибыльны ли мы»</h3><p>Разберу управленку, покажу реальную картину по продуктам, клиентам и направлениям.</p></div>
-      <div class="card stagger-card"><h3>«Нужна финмодель для банка / инвестора / партнёра»</h3><p>Соберу модель с бюджетом, сценариями и понятной логикой.</p></div>
-      <div class="card stagger-card"><h3>«Не вижу, что тянет вниз»</h3><p>Unit-экономика и PVM-анализ: найду точки роста маржи и убыточные звенья.</p></div>
-      <div class="card stagger-card"><h3>«Готовимся к сделке или интеграции»</h3><p>Оценка, due diligence, интеграция, построение холдинга — проходила это в Сбербанке и Allergan.</p></div>
-      <div class="card stagger-card"><h3>«Хочу автоматизировать отчётность»</h3><p>Погрузимся в процессы — переведу ручную сборку в автоматические отчёты.</p></div>
-      <div class="card stagger-card"><h3>«Нужен финдиректор, но штатный дорого»</h3><p>Ретейнер на аутсорсе: стратегия, бюджеты, отчётность, контроль KPI.</p></div>
+    <div class="art">
+      <div class="disc"></div>
+      <svg class="graph" viewBox="0 0 660 610" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5">
+          <path class="line" d="M3 487 Q42 430 77 346 L122 379 318 205 444 273 495 216 528 234 Q579 164 625 85"/>
+          <path d="M550 101 Q600 94 628 81 Q621 109 618 157"/>
+        </g>
+      </svg>
+      <img class="portrait" src="photo.webp" width="1300" height="1742" fetchpriority="high" alt="Александра Дунаева">
     </div>
-  </div>
-</section>
-
-<section id="services">
-  <div class="wrap">
-    <h2 class="anim-head">Услуги и форматы</h2>
-    <p class="lead reveal">Начинаем с бесплатного разбора 30 минут — дальше выбираем формат под задачу.</p>
-    <div class="grid two">
-      <div class="card price-card stagger-card"><span class="tag">Аудит</span><h3>Аудит управленки и «карта проблем»</h3><p>Смотрю отчётность, процессы и метрики. На выходе — что сломано, что чинить в первую очередь.</p><div class="amount">70 000 – 150 000 ₽</div><div class="term">1 неделя</div></div>
-      <div class="card price-card stagger-card"><span class="tag">Модель</span><h3>Финмодель + бюджеты</h3><p>Модель с P&L, сценариями «что если» и бюджетом на год. Понятная логика.</p><div class="amount">100 000 – 250 000 ₽</div><div class="term">2–3 недели</div></div>
-      <div class="card price-card stagger-card"><span class="tag">Запуск нового направления</span><h3>Расчёт эффективности и финмодель</h3><p>Оценим экономическую целесообразность запуска нового направления и определим наилучшую стратегию развития.</p><div class="amount">150 000 – 300 000 ₽</div><div class="term">2–3 недели</div></div>
-      <div class="card price-card stagger-card"><span class="tag">Аутсорс</span><h3>Финансовый директор на аутсорсе</h3><p>Регулярное ведение финансов: отчётность, бюджеты, KPI, поддержка решений собственника.</p><div class="amount">от 200 000 ₽ / мес</div><div class="term">от 1 месяца</div></div>
-      <div class="card price-card stagger-card"><span class="tag">Антикризис</span><h3>Антикризисное управление</h3><p>Ситуация вышла из-под контроля? Разберусь, что с активом, и предложу план: оставить, продать, закрыть или перестроить.</p><div class="amount">от 100 000 ₽</div><div class="term">по ситуации</div></div>
-      <div class="card price-card stagger-card"><span class="tag">M&A</span><h3>Подготовка к сделке и интеграция</h3><p>Оценка, due diligence, построение холдинга и интеграция после сделки — от модели до процесса.</p><div class="amount">по запросу</div><div class="term">от 2 недель</div></div>
-      <div class="card price-card stagger-card"><span class="tag">Консультация</span><h3>Разовая консультация</h3><p>Коротко и ёмко пройдёмся по вашему запросу и найдём решение, которое выведет бизнес на новый уровень.</p><div class="amount">7 000 – 10 000 ₽</div><div class="term">60 минут</div></div>
+  </section>
+  <section class="companies" aria-label="Опыт работы в компаниях">
+    <div class="wrap logos">
+      <div class="tenure"><strong>7+</strong><span>лет в корпоративных<br>финансах</span></div>
+      <img src="assets/sber.svg" alt="Сбербанк">
+      <img src="assets/ozon.svg" alt="Ozon">
+      <img src="assets/allergan.svg" alt="Allergan">
+      <img src="assets/cher.png" alt="Черкизово">
+      <img src="assets/cola.svg" alt="Coca-Cola">
     </div>
-  </div>
-</section>
-
-<section style="background:var(--card); border-top:1px solid var(--border);">
-  <div class="wrap">
-    <h2 class="anim-head">Что получаете</h2>
-    <div class="result-photo reveal">
-      <img src="desk.webp" alt="Александра за работой" loading="lazy" class="photo-fade">
+  </section>
+  <section class="wrap block experience" id="experience">
+    <div class="story">
+      <p class="label">Опыт работы</p>
+      <h2>Проекты<br><em>и результаты</em></h2>
+      <img src="desk.webp" loading="lazy" width="2000" height="1333" alt="Александра за рабочим столом">
     </div>
-    <ul class="checks">
-      <li class="reveal">P&L и управленческую отчётность, которая закрывается за максимально короткий срок и понятна собственнику</li>
-      <li class="reveal">Финмодель с бюджетом и сценариями развития</li>
-      <li class="reveal">Unit-экономику и конкретные точки роста маржи</li>
-      <li class="reveal">Оценку целесообразности запуска нового направления и стратегию его развития</li>
-      <li class="reveal">Прозрачный процесс: сроки, этапы, результат в цифрах</li>
-      <li class="reveal">Опыт человека, который проходил M&A, интеграции и антикризисное управление в крупных компаниях</li>
-    </ul>
-  </div>
-</section>
-
-<section id="cases" style="border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
-  <div class="wrap">
-    <h2 class="anim-head">Кейсы</h2>
-    <p class="lead reveal">Что я делала в крупных компаниях — и что могу сделать для вас.</p>
     <div class="cases">
-      <div class="case stagger-card">
-        <div class="num">16</div>
-        <h3>дочерних компаний в управлении</h3>
-        <p>В Сбербанке управляла 16 ДЗО в рамках операционного, годового и долгосрочного планирования, согласовывала переводы активов на уровне правления.</p>
-      </div>
-      <div class="case stagger-card">
-        <div class="num">20+ млрд ₽</div>
-        <h3>эффект по контрактам</h3>
-        <p>В ПГК пересматривала и составляла сервисные контракты и ДС — суммарный эффект более 20 млрд ₽ за отчётный период.</p>
-      </div>
-      <div class="case stagger-card">
-        <div class="num">4 → 1 день</div>
-        <h3>срок закрытия месяца</h3>
-        <p>В Ozon и Allergan выстроила процесс предварительного закрытия — отклонение не более 5–10%, срок сократился с 3–4 дней до одного.</p>
-      </div>
-      <div class="case stagger-card">
-        <div class="num">С нуля</div>
-        <h3>запуск бизнес-юнита Ozon Fresh</h3>
-        <p>Построила бизнес-модель направления, долгосрочную стратегию и систему KPI — от идеи до операционного управления.</p>
+      <article><h3>Ozon и Allergan</h3><strong>С 3–4 дней до одного</strong><p>Выстроила процесс предварительного закрытия месяца. Это сократило срок подготовки отчётности до одного дня.</p></article>
+      <article><h3>Сбербанк</h3><strong>16 дочерних компаний</strong><p>Вела финансовое планирование для группы компаний, от оперативных планов до долгосрочной стратегии. Согласовывала передачу активов с правлением.</p></article>
+      <article><h3>Ozon Fresh</h3><strong>Запуск с нуля</strong><p>Построила финансовую модель нового направления, разработала стратегию и определила показатели, по которым команда оценивала результат.</p></article>
+      <article><h3>Первая грузовая компания</h3><strong>Более 20 млрд ₽</strong><p>Суммарный эффект за отчётный период по сервисным контрактам и дополнительным соглашениям, над которыми я работала в ПГК.</p></article>
+    </div>
+  </section>
+  <section id="services" class="services">
+    <div class="wrap block">
+      <p class="label">Форматы работы</p>
+      <h2>Услуги и цены</h2>
+      <p class="scope">Работаю с компаниями с оборотом от 50 млн ₽, в том числе свыше 2 млрд ₽. Можно начать с одной задачи или передать мне регулярное управление финансами.</p>
+      <div class="prices">
+        <details><summary><span>Финансовый директор на аутсорсе</span><small>от 1 месяца</small><b>от 200 000 ₽/мес.</b></summary>
+          <p>Веду бюджет и управленческую отчётность, отслеживаю ключевые показатели. Вместе разбираем отклонения от плана и считаем последствия решений для бизнеса.</p></details>
+        <details><summary><span>Аудит управленческой отчётности</span><small>1 неделя</small><b>70 000 – 150 000 ₽</b></summary>
+          <p>Проверю, как собираются отчёты и как вы считаете прибыль по направлениям. Покажу, где данные искажают картину, и составлю список исправлений в порядке важности.</p></details>
+        <details><summary><span>Финансовая модель и бюджет</span><small>2–3 недели</small><b>100 000 – 250 000 ₽</b></summary>
+          <p>Соберу бюджет на год и модель прибыли и убытков. Вы сможете менять цены, объёмы продаж и затраты, чтобы сравнивать сценарии и обсуждать их с банком или инвестором.</p></details>
+        <details><summary><span>Запуск нового направления</span><small>2–3 недели</small><b>150 000 – 300 000 ₽</b></summary>
+          <p>Рассчитаю необходимые вложения, затраты и возможную выручку. Сравним варианты запуска и определим, при каких условиях проект окупится.</p></details>
+        <details><summary><span>Антикризисное управление</span><small>по ситуации</small><b>от 100 000 ₽</b></summary>
+          <p>Разберу финансовое состояние актива. Оценим, что выгоднее — перестроить работу, сохранить актив, продать или закрыть его. Подготовлю план действий.</p></details>
+        <details><summary><span>Сделки и интеграция (M&amp;A)</span><small>от 2 недель</small><b>по запросу</b></summary>
+          <p>Оценю компанию, проверю финансовые данные и риски перед покупкой. Помогу объединить отчётность и процессы после сделки.</p></details>
+        <details><summary><span>Разовая консультация</span><small>60 минут</small><b>7 000 – 10 000 ₽</b></summary>
+          <p>Подробно разберём один конкретный вопрос по вашим данным. Например, почему выручка растёт, а прибыль остаётся на месте. Определим, что проверить и что изменить.</p></details>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="cta" id="contact">
-  <div class="wrap">
-    <h2 class="reveal">Бесплатный разбор 30 минут</h2>
-    <p class="reveal">Смотрю вашу ситуацию, говорю, что делать и сколько это стоит. Без обязательств.</p>
-
-    <form class="form-card form-reveal" id="lead-form" action="https://formspree.io/f/mqpbqgrn" method="POST">
-      <h3>Оставить заявку</h3>
-      <p class="hint">Заполните — свяжусь в течение дня.</p>
-
-      <label for="name">Имя</label>
-      <input type="text" id="name" name="name" required placeholder="Как к вам обращаться">
-
-      <label for="contact">Телеграм или телефон</label>
-      <input type="text" id="contact" name="contact" required placeholder="@nickname или +7...">
-
-      <label for="task-type">С чем пришли</label>
-      <select id="task-type" name="task_type" required>
-        <option value="">— выберите вариант —</option>
-        <option>Аудит управленки</option>
-        <option>Финмодель / бюджеты</option>
-        <option>Запуск нового направления</option>
-        <option>M&A / интеграция</option>
-        <option>Антикризисное управление</option>
-        <option>Аутсорс финдиректора</option>
-        <option>Разовая консультация</option>
-        <option>Другое</option>
-      </select>
-
-      <label for="task">Если «Другое» — коротко опишите</label>
-      <textarea id="task" name="task" placeholder="Что хотите решить? (необязательно)"></textarea>
-
-      <input type="text" name="_gotcha" style="display:none">
-
-      <div class="secret-trap" aria-hidden="true">
-        <label for="company_website">Ваш сайт (не заполняйте)</label>
-        <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off">
-      </div>
-
-      <label class="consent">
-        <input type="checkbox" name="consent" required>
-        <span>Я согласен(на) на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank">политикой конфиденциальности</a>.</span>
-      </label>
-
-      <button type="submit">Отправить заявку</button>
+  </section>
+  <section class="wrap block contact" id="contact">
+    <div>
+      <p class="label">Контакты</p>
+      <h2>Обсудим<br><em>вашу задачу?</em></h2>
+      <p>Первый разговор — 30 минут бесплатно. Обсудим ситуацию, подходящий формат работы и стоимость. Отвечу в течение дня.</p>
+      <a class="direct" href="https://t.me/Alexandra_Dunaevaa" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#plane"/></svg>@Alexandra_Dunaevaa</a>
+      <a class="direct" href="mailto:dunaevaalexandra.corp@gmail.com">dunaevaalexandra.corp@gmail.com</a>
+    </div>
+    <form action="https://formspree.io/f/mqpbqgrn" method="post" class="ym-hide-content">
+      <label>Имя<input name="name" autocomplete="name" required maxlength="100" placeholder="Как к вам обращаться?" pattern=".*\S.*"></label>
+      <label>Telegram или телефон<input name="contact" required maxlength="120" placeholder="@username или +7…" pattern=".*\S.*"></label>
+      <label>Задача <small>необязательно</small><textarea name="task" rows="2" maxlength="3000" placeholder="Что хотите обсудить?"></textarea></label>
+      <input type="hidden" name="_gotcha">
+      <label class="consent"><input type="checkbox" name="consent" required><span>Даю согласие на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span></label>
+      <button class="btn" type="submit">Отправить заявку</button>
+      <p role="alert" hidden>Не удалось отправить заявку. Попробуйте ещё раз или <a href="https://t.me/Alexandra_Dunaevaa">напишите в Telegram</a>.</p>
     </form>
-
-    <div id="thank-you">
-      <div class="icon">✓</div>
-      <h3>Спасибо за заявку!</h3>
-      <p>Я получила ваше сообщение и свяжусь в течение дня.</p>
-      <a href="https://t.me/Alexandra_Dunaevaa" target="_blank" rel="noopener">Написать в Telegram →</a>
-    </div>
-
-    <div class="contacts">
-      Почта: <a href="mailto:dunaevaalexandra.corp@gmail.com">dunaevaalexandra.corp@gmail.com</a><br>
-      Telegram: <a href="https://t.me/Alexandra_Dunaevaa" target="_blank" rel="noopener">@Alexandra_Dunaevaa</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  © 2026 Александра Дунаева · Финансовый консалтинг
-</footer>
-
-<div class="dock">
-  <a class="dock-main" href="#contact">Бесплатный разбор</a>
-  <a class="dock-tg" href="https://t.me/Alexandra_Dunaevaa" target="_blank" rel="noopener" aria-label="Telegram">✈</a>
-</div>
-
-<button class="to-top" id="to-top" aria-label="Наверх">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M12 19V5M5 12l7-7 7 7"/>
-  </svg>
-</button>
-
-<div class="theme-switcher">
-  <div class="title">Палитра</div>
-  <div class="swatches">
-    <button class="swatch active" data-theme="blue" aria-label="Базовый синий + беж"></button>
-    <button class="swatch" data-theme="gallery-pink" aria-label="Галерея · фуксия"></button>
-    <button class="swatch" data-theme="dragon" aria-label="Дракон"></button>
-    <button class="swatch" data-theme="linen-sage" aria-label="Лён + шалфей"></button>
-  </div>
-  <label class="dark-toggle">
-    <input type="checkbox" id="dark-toggle"> Тёмный фон
-  </label>
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/SplitText.min.js"></script>
-
-<script>
-  const form = document.getElementById('lead-form');
-  const thankYou = document.getElementById('thank-you');
-
-  form.addEventListener('submit', function(e) {
-    if (form.company_website.value) { e.preventDefault(); return; }
-    setTimeout(function() {
-      form.style.display = 'none';
-      thankYou.style.display = 'block';
-    }, 500);
-  });
-
-  const topbar = document.getElementById('topbar');
-  window.addEventListener('scroll', function() {
-    topbar.classList.toggle('scrolled', window.scrollY > 10);
-  }, { passive: true });
-
-  const staggerCards = document.querySelectorAll('.stagger-card');
-  const formReveal = document.querySelector('.form-reveal');
-  const reveals = document.querySelectorAll('.reveal');
-
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const io = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach(function(el) { io.observe(el); });
-    staggerCards.forEach(function(el) { io.observe(el); });
-    if (formReveal) io.observe(formReveal);
-  } else {
-    reveals.forEach(function(el) { el.classList.add('visible'); });
-    staggerCards.forEach(function(el) { el.classList.add('visible'); });
-    if (formReveal) formReveal.classList.add('visible');
-  }
-
-  document.querySelectorAll('.photo-fade').forEach(function(img) {
-    if (img.complete) {
-      img.classList.add('loaded');
-    } else {
-      img.addEventListener('load', function() { img.classList.add('loaded'); });
-    }
-  });
-
-  const photo = document.querySelector('.hero-photo');
-  const heroBg = document.getElementById('hero-bg');
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    window.addEventListener('scroll', function() {
-      const y = window.scrollY;
-      if (y < 700) {
-        if (photo) photo.style.transform = 'translateY(' + (y * 0.12) + 'px)';
-        if (heroBg) heroBg.style.transform = 'translateY(' + (y * 0.25) + 'px)';
-      }
-    }, { passive: true });
-  }
-
-  const resultPhoto = document.querySelector('.result-photo img');
-  if (resultPhoto && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    window.addEventListener('scroll', function() {
-      const rect = resultPhoto.getBoundingClientRect();
-      const vh = window.innerHeight;
-      if (rect.top < vh && rect.bottom > 0) {
-        const progress = (vh - rect.top) / (vh + rect.height);
-        resultPhoto.style.transform = 'translateY(' + (progress - 0.5) * 40 + 'px) scale(1.08)';
-      }
-    }, { passive: true });
-  }
-
-  if (window.gsap && window.ScrollTrigger && window.SplitText && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    gsap.registerPlugin(ScrollTrigger, SplitText);
-    document.querySelectorAll('.anim-head').forEach(function(h) {
-      const split = new SplitText(h, { type: 'lines', linesClass: 'split-line' });
-      gsap.from(split.lines, {
-        yPercent: 110, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.08,
-        scrollTrigger: { trigger: h, start: 'top 85%' }
-      });
-      ScrollTrigger.create({
-        trigger: h, start: 'top 85%', once: true,
-        onEnter: function() { split.revert(); }
-      });
-    });
-  }
-
-  const switcher = document.querySelector('.theme-switcher');
-  switcher.addEventListener('click', function(e) {
-    const btn = e.target.closest('.swatch');
-    if (!btn) return;
-    const theme = btn.dataset.theme;
-    document.documentElement.setAttribute('data-theme', theme === 'blue' ? '' : theme);
-    switcher.querySelectorAll('.swatch').forEach(function(s) { s.classList.toggle('active', s === btn); });
-  });
-
-  const darkToggle = document.getElementById('dark-toggle');
-  darkToggle.addEventListener('change', function() {
-    document.documentElement.setAttribute('data-dark', this.checked ? 'true' : 'false');
-  });
-
-  const toTop = document.getElementById('to-top');
-  if (toTop) {
-    window.addEventListener('scroll', function() {
-      toTop.classList.toggle('visible', window.scrollY > 400);
-    }, { passive: true });
-    toTop.addEventListener('click', function() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
-</script>
-
+  </section>
+</main>
+<footer class="wrap"><a href="#top">© 2026 Александра Дунаева</a><a href="privacy.html">Политика конфиденциальности</a></footer>
 </body>
 </html>
