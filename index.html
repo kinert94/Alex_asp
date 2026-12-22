@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://alexandra-dunaeva-consulting.netlify.app/">
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=topics">
   <script defer src="main.js"></script>
 </head>
 <body id="top">
@@ -24,7 +24,7 @@
 <header class="wrap header">
   <a class="brand" href="#top" aria-label="Александра Дунаева, в начало"><img src="assets/mark.svg" alt="" width="62" height="40"></a>
   <nav id="nav" aria-label="Основная навигация">
-    <a href="#about">Обо мне</a><a href="#experience">Опыт</a><a href="#services">Услуги и цены</a><a href="#contact">Контакты</a>
+    <a href="#tasks">Задачи</a><a href="#services">Услуги и цены</a><a href="#result">Что получаете</a><a href="#experience">Кейсы</a><a href="#contact">Контакты</a>
   </nav>
   <a class="telegram" href="https://t.me/Alexandra_Dunaevaa" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#plane"/></svg>Telegram</a>
   <button class="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
@@ -34,10 +34,20 @@
     <div class="intro">
       <p class="label">Ваш финансовый директор</p>
       <h1>Александра<br><span>Дунаева<svg viewBox="0 0 430 35" aria-hidden="true"><path d="M3 30 Q165 -3 395 5 Q428 6 426 12 Q425 16 394 16 Q196 11 7 34 Q0 35 3 30Z"/></svg></span></h1>
-      <p class="lead">Помогаю бизнесу с оборотом 50 млн – 2+ млрд ₽ получить уровень корпоративных финансов лидеров рынка — без затрат на штатного финдиректора и команду.</p>
+      <ul class="topics" aria-label="Направления работы">
+        <li><a href="#finance">Финансы</a></li>
+        <li><a href="#operations">Бизнес-процессы</a></li>
+        <li><a href="#strategy">Стратегия</a></li>
+        <li><a href="#deal">M&amp;A</a></li>
+        <li><a href="#launch">Запуск и развитие бизнеса</a></li>
+        <li><a href="#consulting">Консалтинг</a></li>
+        <li><a href="#crisis">Антикризис</a></li>
+        <li><a href="#holding">ДЗО и холдинги</a></li>
+        <li><a href="#crisis">Ликвидация активов</a></li>
+      </ul>
+      <p class="lead">Помогаю бизнесу с оборотом 50&nbsp;млн – 2+&nbsp;млрд&nbsp;₽ получить уровень корпоративных финансов лидеров рынка — без затрат на штатного финдиректора и команду.</p>
       <div class="actions">
-        <a class="btn" href="#contact"><svg aria-hidden="true"><use href="#calendar"/></svg>Бесплатный разбор</a>
-        <span>30 минут</span>
+        <a class="btn" href="#contact"><svg aria-hidden="true"><use href="#calendar"/></svg>Бесплатный разбор<span>30 минут</span></a>
       </div>
     </div>
     <div class="art">
@@ -51,34 +61,49 @@
       <img class="portrait" src="photo.webp" width="1300" height="1742" fetchpriority="high" alt="Александра Дунаева">
     </div>
   </section>
-  <section class="companies" aria-label="Опыт работы в компаниях">
-    <div class="wrap logos">
-      <div class="tenure"><strong>7+</strong><span>лет в корпоративных<br>финансах</span></div>
-      <img src="assets/sber.svg" alt="Сбербанк">
-      <img src="assets/ozon.svg" alt="Ozon">
-      <img src="assets/allergan.svg" alt="Allergan">
-      <img src="assets/cher.png" alt="Черкизово">
-      <img src="assets/cola.svg" alt="Coca-Cola">
-    </div>
-  </section>
-  <section class="wrap block experience" id="experience">
-    <div class="story">
-      <p class="label">Опыт работы</p>
-      <h2>Проекты<br><em>и результаты</em></h2>
-      <img src="desk.webp" loading="lazy" width="2000" height="1333" alt="Александра за рабочим столом">
-    </div>
-    <div class="cases">
-      <article><h3>Ozon и Allergan</h3><strong>Сокращение срока закрытия месяца с 4 до 1 дня</strong><p>Перестроен и автоматизирован процесс закрытия управленческой отчётности, сокращён период закрытия с 4 до 1 дня.</p></article>
-      <article><h3>Сбербанк</h3><strong>16 дочерних компаний в управлении</strong><p>Управление 16 ДЗО в ПАО Сбербанк в рамках операционного, годового и долгосрочного планирования. Согласование стратегических сделок M&amp;A, стабилизация проблемного актива и вывод его в устойчивую работу, ликвидация убыточных направлений.</p></article>
-      <article><h3>Ozon Fresh</h3><strong>Запуск Ozon Fresh с нуля</strong><p>Успешный запуск бизнес-направления Ozon Fresh от этапа оценки потенциала до стабильной работы актива: исследование рынка, построение финмодели, разработка системы KPI, создание обязательного пакета отчётности, запуск и интеграция в холдинг.</p></article>
-      <article><h3>Первая грузовая компания</h3><strong>20+ млрд ₽ — эффект по контрактам</strong><p>Сопровождение ключевого бизнеса компании, анализ деятельности, реализация потенциала роста по сервисным контрактам и ДС — суммарный эффект более 20 млрд ₽ за отчётный период. Создание KPI для коммерческой команды.</p></article>
-    </div>
+  <section class="wrap block" id="tasks">
+    <p class="label">Задачи</p>
+    <h2>Когда бизнесу <em>нужна помощь</em></h2>
+    <dl class="questions">
+      <div id="finance">
+        <dt>«Отчётность есть, но непонятно, прибыльны ли мы»</dt>
+        <dd>Разберём отчётность, отразим реальную картину по продуктам, клиентам и направлениям.</dd>
+      </div>
+      <div id="margin">
+        <dt>«Не вижу, что тянет вниз»</dt>
+        <dd>Unit-экономика и PVM-анализ: найдём точки роста и убыточные звенья.</dd>
+      </div>
+      <div id="operations">
+        <dt>«Операционка занимает слишком много времени»</dt>
+        <dd>Погрузимся в процессы, найдём узкие места, автоматизируем.</dd>
+      </div>
+      <div id="launch">
+        <dt>«Не знаю, стоит ли начинать новый бизнес»</dt>
+        <dd>Проведём исследование рынка, оценку ниши, обернём идею в цифры.</dd>
+      </div>
+      <div id="deal">
+        <dt>«Готовимся к сделке»</dt>
+        <dd>Оценка бизнеса, due diligence, построение холдинговой структуры и другое.</dd>
+      </div>
+      <div id="strategy">
+        <dt>«Есть действующий бизнес — нет понимания, куда двигаться дальше»</dt>
+        <dd>Создадим долгосрочную стратегию развития для вашего бизнеса.</dd>
+      </div>
+      <div id="growth">
+        <dt>«Нет проблем. Есть инвестиции и желание расти»</dt>
+        <dd>Найдём новые ниши и направления для развития и диверсификации вашего бизнеса.</dd>
+      </div>
+      <div id="team">
+        <dt>«Сильный финдиректор — дорого»</dt>
+        <dd>Поработаем на период как усиление команды: новое видение, лучшие практики, мой опыт. Дальше вы делаете всё сами.</dd>
+      </div>
+    </dl>
   </section>
   <section id="services" class="services">
     <div class="wrap block">
       <p class="label">Форматы работы</p>
       <h2>Услуги и цены</h2>
-      <p class="scope">Возможно, вы узнаете свою ситуацию?</p>
+      <p class="scope">Начинаем с бесплатного разбора 30 минут — дальше выбираем формат под задачу.</p>
       <div class="prices">
         <details><summary><span>Финансовый директор на аутсорсе</span><small>от 1 месяца</small><b>от 200 000 ₽ / мес</b></summary>
           <p>Ведение финансов: отчётность, бюджеты, KPI, поддержка решений собственника.</p></details>
@@ -88,12 +113,47 @@
           <p>Определим долгосрочное развитие компании в соответствии с миссией и целями собственника. Построим сценарии на 3, 5, 10 лет.</p></details>
         <details><summary><span>Запуск нового направления — расчёт эффективности</span><small>2–3 недели</small><b>150 000 – 300 000 ₽</b></summary>
           <p>Оценим экономическую целесообразность запуска нового направления и определим наилучшую стратегию развития.</p></details>
-        <details><summary><span>Антикризисное управление</span><small>по ситуации</small><b>от 100 000 ₽</b></summary>
+        <details id="crisis"><summary><span>Антикризисное управление</span><small>по ситуации</small><b>от 100 000 ₽</b></summary>
           <p>Оценим ситуацию по проблемному активу и определим план: оставить, продать, закрыть или перестроить.</p></details>
         <details><summary><span>M&amp;A — подготовка к сделке</span><small>от 2 недель</small><b>по запросу</b></summary>
           <p>Проведём оценку бизнеса, найдём синергии, оценим эффективность, due diligence, интеграция после сделки — от модели до процесса.</p></details>
-        <details><summary><span>Разовая консультация</span><small>60 минут</small><b>7 000 – 10 000 ₽</b></summary>
+        <details id="consulting"><summary><span>Разовая консультация</span><small>60 минут</small><b>7 000 – 10 000 ₽</b></summary>
           <p>Коротко и ёмко пройдёмся по вашему запросу и найдём решение, которое выведет бизнес на новый уровень.</p></details>
+      </div>
+    </div>
+  </section>
+  <section class="wrap block result" id="result">
+    <div class="story">
+      <p class="label">Результат работы</p>
+      <h2>Что вы <em>получаете</em></h2>
+      <img src="desk.webp" loading="lazy" width="2000" height="1333" alt="Александра за рабочим столом">
+    </div>
+    <ul class="outcomes">
+      <li>P&amp;L и управленческую отчётность, которая закрывается за максимально короткий срок и понятна собственнику</li>
+      <li>Финмодель с бюджетом и сценариями развития</li>
+      <li>Unit-экономику и конкретные точки роста маржи</li>
+      <li>Оценку целесообразности запуска нового направления и стратегию его развития</li>
+      <li>Прозрачный процесс: сроки, этапы, результат в цифрах</li>
+      <li>Опыт человека, который проходил M&amp;A, интеграции и антикризисное управление в крупных компаниях</li>
+    </ul>
+  </section>
+  <section class="experience" id="experience">
+    <div class="wrap block">
+      <p class="label">Опыт работы</p>
+      <h2>Кейсы <em>и результаты</em></h2>
+      <div class="logos">
+        <div class="tenure"><strong>7+</strong><span>лет в корпоративных<br>финансах</span></div>
+        <img src="assets/sber.svg" alt="Сбербанк">
+        <img src="assets/ozon.svg" alt="Ozon">
+        <img src="assets/allergan.svg" alt="Allergan">
+        <img src="assets/cher.png" alt="Черкизово">
+        <img src="assets/cola.svg" alt="Coca-Cola">
+      </div>
+      <div class="cases">
+        <article><h3>Ozon и Allergan</h3><strong>Сокращение срока закрытия месяца с 4 до 1 дня</strong><p>Перестроен и автоматизирован процесс закрытия управленческой отчётности, сокращён период закрытия с 4 до 1 дня.</p></article>
+        <article id="holding"><h3>Сбербанк</h3><strong>16 дочерних компаний в управлении</strong><p>Управление 16 ДЗО в ПАО Сбербанк в рамках операционного, годового и долгосрочного планирования. Согласование стратегических сделок M&amp;A, стабилизация проблемного актива и вывод его в устойчивую работу, ликвидация убыточных направлений.</p></article>
+        <article><h3>Ozon Fresh</h3><strong>Запуск Ozon Fresh с нуля</strong><p>Успешный запуск бизнес-направления Ozon Fresh от этапа оценки потенциала до стабильной работы актива: исследование рынка, построение финмодели, разработка системы KPI, создание обязательного пакета отчётности, запуск и интеграция в холдинг.</p></article>
+        <article><h3>Первая грузовая компания</h3><strong>20+ млрд ₽ — эффект по контрактам</strong><p>Сопровождение ключевого бизнеса компании, анализ деятельности, реализация потенциала роста по сервисным контрактам и ДС — суммарный эффект более 20 млрд ₽ за отчётный период. Создание KPI для коммерческой команды.</p></article>
       </div>
     </div>
   </section>
