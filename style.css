@@ -149,24 +149,3 @@ footer{justify-content:space-between;border-top:1px solid var(--line);padding:30
 .services h2{margin-bottom:22px}
 .scope{max-width:62ch;color:var(--muted);font-size:1.08rem;line-height:1.6;margin-bottom:38px;text-wrap:pretty}
 @media(max-width:800px){.scope{font-size:1rem;margin-bottom:28px}}
-
-.situations{display:grid;grid-template-columns:42% 52%;justify-content:space-between;border-bottom:1px solid var(--line)}
-.situations h2,.story h2{margin-bottom:20px}
-.situations h2,.contact h2{font-size:clamp(2rem,4vw,3.8rem)}
-.questions details:last-child,.results{border-bottom:1px solid #cbd1e5}
-.questions summary,.results summary{grid-template-columns:1fr auto;padding:20px 0}
-.questions summary{font-size:clamp(1rem,1.3vw,1.25rem)}
-.results{margin-top:32px}
-.results ul{margin:0 0 26px;padding-left:1.3em;line-height:1.65}
-.results li+li{margin-top:8px}
-.results li::marker,.more a{color:var(--blue)}
-.more a{text-decoration:underline}
-.more{margin-top:16px}
-.contact form h3{font-size:1.6rem;letter-spacing:-.04em;margin-bottom:-16px}
-@media(max-width:800px){
-  .situations{grid-template-columns:100%}
-  .situations h2,.contact h2{font-size:clamp(2rem,9vw,3.4rem)}
-  .questions summary span,.results summary span,.questions summary:after,.results summary:after{grid-column:auto;grid-row:auto}
-  .questions summary,.results summary{gap:14px;line-height:1.4}
-}
-.expertise{margin-top:22px;color:var(--muted);line-height:1.75}
