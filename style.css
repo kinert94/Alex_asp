@@ -256,3 +256,14 @@ footer{justify-content:space-between;border-top:1px solid var(--line);padding:30
 @media(min-width:801px) and (max-width:895px){
   .topics{max-width:26.4em}
 }
+
+.submission{margin:auto;border:0;border-radius:20px;background:var(--paper);color:var(--ink);width:min(480px,96vw);max-height:94dvh;padding:0}
+.submission[open]{display:flex;flex-direction:column}
+.submission::backdrop{background:#10193999}
+.submission-head{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 8px 20px}
+.submission-head button{width:44px;height:44px;border:0;border-radius:50%;background:var(--ice);font-size:1.75rem;color:var(--blue)}
+.submission-body{min-height:0;height:min(60vh,520px)}
+.submission iframe{display:block;width:100%;height:100%;border:0;background:white}
+.submission-help{padding:14px 20px 20px;font-size:.925rem;color:var(--muted)}
+.submission-help a:not([hidden]){display:inline-block;margin-top:12px;color:var(--blue);font-weight:700;text-decoration:underline}
+body:has(.submission[open]){overflow:hidden}

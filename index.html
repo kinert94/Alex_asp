@@ -13,8 +13,8 @@
   <meta property="og:url" content="https://alexandra-dunaeva-consulting.netlify.app/">
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=form-return">
-  <script defer src="main.js?v=inline-submit"></script>
+  <link rel="stylesheet" href="style.css?v=frame-test">
+  <script defer src="main.js?v=frame-test"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -250,7 +250,7 @@
       <input type="hidden" name="_gotcha">
       <label class="consent"><input type="checkbox" name="consent" required><span>Даю согласие на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span></label>
       <button class="btn" type="submit" disabled>Отправить заявку</button>
-      <p role="status" hidden><span></span> <a href="thank-you.html" hidden>Открыть страницу благодарности</a></p>
+      <p role="status" hidden></p>
       <noscript>Для отправки формы включите JavaScript или напишите напрямую по контактам ниже.</noscript>
     </form>
     <address class="direct-contacts">
@@ -266,6 +266,17 @@
     </address>
   </section>
 </main>
+<dialog class="submission" aria-labelledby="submission-title">
+  <div class="submission-head">
+    <strong id="submission-title">Отправка заявки</strong>
+    <button type="button" aria-label="Закрыть окно" autofocus>×</button>
+  </div>
+  <div class="submission-body"></div>
+  <div class="submission-help">
+    <p role="status"></p>
+    <a href="thank-you.html" hidden>Вижу подтверждение «Спасибо!»</a>
+  </div>
+</dialog>
 <footer class="wrap"><a href="#top">© 2026 Александра Дунаева</a><a href="privacy.html">Политика конфиденциальности</a></footer>
 <a href="#top" class="back-top" aria-label="Наверх" title="Наверх" hidden>
   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>

@@ -42,72 +42,95 @@ form.addEventListener('reset', () => queueMicrotask(showTaskType));
 
 const submit = form.querySelector('button[type=submit]');
 const statusLine = form.querySelector('[role=status]');
-const statusText = statusLine.querySelector('span');
-const thanks = statusLine.querySelector('a');
-const formId = new URL(form.action).pathname.split('/').pop();
-const clientReady = import('./assets/formspree-core-4.0.0.js')
-  .then(module => module.createClient())
-  .catch(() => null);
-let redirectTimer;
+const dialog = document.querySelector('.submission');
+const frameBox = dialog.querySelector('.submission-body');
+const hint = dialog.querySelector('[role=status]');
+const confirmed = dialog.querySelector('a');
+const relay = new URL('form-return.html', location.href);
+let slowTimer;
+let posted = false;
 
-function showStatus(message, sent = false) {
-  statusText.textContent = message;
-  thanks.hidden = !sent;
-  statusLine.hidden = !message;
+function finishSubmission() {
+  form.reset();
+  posted = false;
+  dialog.close();
+  location.assign(confirmed.href);
 }
 
-function resetSubmit() {
+function resetSubmission() {
+  clearTimeout(slowTimer);
+  frameBox.replaceChildren();
   submit.disabled = false;
-  submit.textContent = 'Отправить заявку';
+  if (posted) {
+    statusLine.textContent = 'Окно закрыто. Если вы не видели подтверждения, уточните получение заявки в Telegram.';
+    statusLine.hidden = false;
+  }
+  posted = false;
 }
 
-// Never leave the page for a POST or repeat an unconfirmed submission automatically.
-form.addEventListener('submit', async event => {
+dialog.querySelector('button').addEventListener('click', () => dialog.close());
+dialog.addEventListener('close', resetSubmission);
+confirmed.addEventListener('click', event => {
   event.preventDefault();
-  if (submit.disabled) return;
+  finishSubmission();
+});
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (submit.disabled || dialog.open) return;
   submit.disabled = true;
-  submit.textContent = 'Отправляю…';
-  showStatus('');
+  statusLine.hidden = true;
+  confirmed.hidden = true;
+  hint.textContent = 'Загружаем форму…';
+  const frame = document.createElement('iframe');
+  frame.title = 'Проверка и подтверждение Formspree';
   const data = new FormData(form);
-  let timer;
-  try {
-    const timeout = new Promise((_, reject) => {
-      timer = setTimeout(() => reject(new Error('Timeout')), 20000);
-    });
-    const client = await Promise.race([clientReady, timeout]);
-    if (!client) {
-      showStatus('Не удалось загрузить форму. Обновите страницу или напишите напрямую по контактам ниже.');
-      resetSubmit();
+  frame.addEventListener('load', () => {
+    if (!dialog.open || !frame.isConnected) return;
+    const doc = frame.contentDocument;
+    if (!doc) {
+      // Cross-origin: the frame could contain a challenge, an error or a receipt.
+      clearTimeout(slowTimer);
+      hint.textContent = 'Пройдите проверку, если она появится. После успешной отправки нажмите «Вернуться на сайт».';
+      confirmed.hidden = false;
       return;
     }
-    const result = await Promise.race([client.submitForm(formId, data), timeout]);
-    if (result.kind !== 'success') {
-      if (result.getAllFieldErrors().length) {
-        showStatus('Проверьте заполненные поля. Если ошибка повторится, напишите напрямую по контактам ниже.');
-        resetSubmit();
-        return;
+    if (doc.URL !== relay.href) return;
+    if (posted) {
+      const source = doc.referrer && new URL(doc.referrer);
+      if (source && source.origin === new URL(form.action).origin &&
+          /^\/thanks(?:\/|$)/.test(source.pathname)) {
+        finishSubmission();
+      } else {
+        hint.textContent = 'Если Formspree показал «Спасибо!», подтвердите это ниже.';
+        confirmed.hidden = false;
       }
-      throw new Error('Unconfirmed submission');
+      return;
     }
-  } catch {
-    showStatus('Не удалось подтвердить отправку. Введённые данные сохранены в форме. Вы можете связаться со мной по контактам ниже.');
-    resetSubmit();
-    return;
-  } finally {
-    clearTimeout(timer);
-  }
-  form.reset();
-  submit.textContent = 'Заявка отправлена';
-  showStatus('Спасибо! Заявка отправлена.', true);
-  redirectTimer = setTimeout(() => location.assign(thanks.href), 1000);
+    // Send from a dedicated return URL. No contact details are put in the URL.
+    const outgoing = doc.querySelector('form');
+    outgoing.action = form.action;
+    for (const [name, value] of data) {
+      const input = doc.createElement('input');
+      input.type = 'hidden';
+      input.name = name;
+      input.value = value;
+      outgoing.append(input);
+    }
+    posted = true;
+    outgoing.submit();
+  });
+  slowTimer = setTimeout(() => {
+    hint.textContent = 'Ответ задерживается. Можно закрыть окно и связаться напрямую по контактам под формой.';
+  }, 12000);
+  dialog.showModal();
+  frame.src = relay.href;
+  frameBox.append(frame);
 });
-resetSubmit();
-window.addEventListener('pagehide', () => clearTimeout(redirectTimer));
-window.addEventListener('pageshow', event => {
-  if (event.persisted) {
-    resetSubmit();
-    showStatus('');
-  }
+submit.disabled = false;
+window.addEventListener('pagehide', () => {
+  if (dialog.open) dialog.close();
+  resetSubmission();
 });
 
 const backTop = document.querySelector('.back-top');
