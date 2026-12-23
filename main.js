@@ -17,17 +17,19 @@ document.addEventListener('keydown', event => {
 
 const form = document.querySelector('form');
 const taskType = form.querySelector('#task-type');
-const taskLabel = form.querySelector('#task-label');
+const otherDetails = form.querySelector('textarea[name="task"]');
 const other = taskType.lastElementChild;
 for (const title of document.querySelectorAll('.prices summary > span')) {
-  taskType.add(new Option(title.textContent.trim()), other);
+  const service = title.textContent.trim();
+  taskType.add(new Option(title.dataset.request || service, service), other);
 }
 
 // Keep the native picker, but let long service names wrap in the closed field.
 function showTaskType() {
   const selected = taskType.selectedOptions[0];
   taskType.nextElementSibling.textContent = selected.text;
-  taskLabel.textContent = selected === other ? 'Опишите задачу' : 'Задача';
+  otherDetails.disabled = selected !== other;
+  otherDetails.closest('label').hidden = otherDetails.disabled;
 }
 taskType.disabled = false;
 taskType.closest('label').hidden = false;
