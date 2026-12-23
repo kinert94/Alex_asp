@@ -13,8 +13,8 @@
   <meta property="og:url" content="https://alexandra-dunaeva-consulting.netlify.app/">
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=confirmation">
-  <script defer src="main.js?v=confirmation"></script>
+  <link rel="stylesheet" href="style.css?v=service-list">
+  <script defer src="main.js?v=service-list"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -24,7 +24,7 @@
 <header class="wrap header">
   <a class="brand" href="#top" aria-label="Александра Дунаева, в начало"><img src="assets/mark.svg" alt="" width="62" height="40"></a>
   <nav id="nav" aria-label="Основная навигация">
-    <a href="#tasks">Задачи</a><a href="#services">Услуги и цены</a><a href="#result">Что получаете</a><a href="#experience">Кейсы</a><a href="#contact">Контакты</a>
+    <a href="#tasks">Задачи</a><a href="#services">Услуги и форматы</a><a href="#result">Что получаете</a><a href="#experience">Кейсы</a><a href="#contact">Контакты</a>
   </nav>
   <a class="telegram" href="https://t.me/Alexandra_Dunaevaa" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#plane"/></svg>Telegram</a>
   <button class="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
@@ -111,24 +111,66 @@
   </section>
   <section id="services" class="services">
     <div class="wrap block">
-      <p class="label">Форматы работы</p>
-      <h2>Услуги и цены</h2>
+      <p class="label">Стоимость и сроки</p>
+      <h2>Услуги и форматы</h2>
       <p class="scope">Начинаем с бесплатного разбора 30 минут — дальше выбираем формат под задачу.</p>
       <div class="prices">
-        <details><summary><span>Финансовый директор на аутсорсе</span><small>от 1 месяца</small><b>от 200 000 ₽ / мес</b></summary>
-          <p>Ведение финансов: отчётность, бюджеты, KPI, поддержка решений собственника.</p></details>
-        <details><summary><span data-request="Аудит">Аудит отчётности и дорожная карта</span><small>1 неделя</small><b>70 000 – 150 000 ₽</b></summary>
-          <p>Погрузимся в цифры, процессы и метрики. Дадим оценку текущему состоянию бизнеса и сформируем понятный и чёткий план его оптимизации.</p></details>
-        <details><summary><span data-request="Стратегия">Построение стратегии развития</span><small>2–3 недели</small><b>100 000 – 250 000 ₽</b></summary>
-          <p>Определим долгосрочное развитие компании в соответствии с миссией и целями собственника. Построим сценарии на 3, 5, 10 лет.</p></details>
-        <details><summary><span data-request="Запуск нового направления">Запуск нового направления — расчёт эффективности</span><small>2–3 недели</small><b>150 000 – 300 000 ₽</b></summary>
-          <p>Оценим экономическую целесообразность запуска нового направления и определим наилучшую стратегию развития.</p></details>
-        <details id="crisis"><summary><span>Антикризисное управление</span><small>по ситуации</small><b>от 100 000 ₽</b></summary>
-          <p>Оценим ситуацию по проблемному активу и определим план: оставить, продать, закрыть или перестроить.</p></details>
-        <details><summary><span data-request="M&amp;A">M&amp;A — подготовка к сделке</span><small>от 2 недель</small><b>по запросу</b></summary>
-          <p>Проведём оценку бизнеса, найдём синергии, оценим эффективность, due diligence, интеграция после сделки — от модели до процесса.</p></details>
-        <details id="consulting"><summary><span data-request="Консультация">Разовая консультация</span><small>60 минут</small><b>7 000 – 10 000 ₽</b></summary>
-          <p>Коротко и ёмко пройдёмся по вашему запросу и найдём решение, которое выведет бизнес на новый уровень.</p></details>
+        <article data-request="Финансовый директор на аутсорсе">
+          <div class="service-name">Аутсорс</div>
+          <div>
+            <h3>Финансовый директор на аутсорсе</h3>
+            <p>Ведение финансов: отчётность, бюджеты, KPI, поддержка решений собственника.</p>
+          </div>
+          <div class="fee"><b>от 200 000 ₽ / мес</b><small>от 1 месяца</small></div>
+        </article>
+        <article>
+          <div class="service-name">Аудит</div>
+          <div>
+            <h3>Аудит отчётности и дорожная карта</h3>
+            <p>Погрузимся в цифры, процессы и метрики. Дадим оценку текущему состоянию бизнеса и сформируем понятный и чёткий план его оптимизации.</p>
+          </div>
+          <div class="fee"><b>70 000 – 150 000 ₽</b><small>1 неделя</small></div>
+        </article>
+        <article>
+          <div class="service-name">Стратегия</div>
+          <div>
+            <h3>Построение стратегии развития</h3>
+            <p>Определим долгосрочное развитие компании в соответствии с миссией и целями собственника. Построим сценарии на 3, 5, 10 лет.</p>
+          </div>
+          <div class="fee"><b>100 000 – 250 000 ₽</b><small>2–3 недели</small></div>
+        </article>
+        <article>
+          <div class="service-name">Запуск нового направления</div>
+          <div>
+            <h3 data-value="Запуск нового направления — расчёт эффективности">Расчёт эффективности</h3>
+            <p>Оценим экономическую целесообразность запуска нового направления и определим наилучшую стратегию развития.</p>
+          </div>
+          <div class="fee"><b>150 000 – 300 000 ₽</b><small>2–3 недели</small></div>
+        </article>
+        <article id="crisis" data-request="Антикризисное управление">
+          <div class="service-name">Антикризис</div>
+          <div>
+            <h3>Антикризисное управление</h3>
+            <p>Оценим ситуацию по проблемному активу и определим план: оставить, продать, закрыть или перестроить.</p>
+          </div>
+          <div class="fee"><b>от 100 000 ₽</b><small>по ситуации</small></div>
+        </article>
+        <article>
+          <div class="service-name">M&amp;A</div>
+          <div>
+            <h3 data-value="M&amp;A — подготовка к сделке">Подготовка к сделке</h3>
+            <p>Проведём оценку бизнеса, найдём синергии, оценим эффективность, due diligence, интеграция после сделки — от модели до процесса.</p>
+          </div>
+          <div class="fee"><b>по запросу</b><small>от 2 недель</small></div>
+        </article>
+        <article id="consulting">
+          <div class="service-name">Консультация</div>
+          <div>
+            <h3>Разовая консультация</h3>
+            <p>Коротко и ёмко пройдёмся по вашему запросу и найдём решение, которое выведет бизнес на новый уровень.</p>
+          </div>
+          <div class="fee"><b>7 000 – 10 000 ₽</b><small>60 минут</small></div>
+        </article>
       </div>
     </div>
   </section>

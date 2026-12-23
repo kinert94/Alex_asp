@@ -19,9 +19,11 @@ const form = document.querySelector('form');
 const taskType = form.querySelector('#task-type');
 const otherDetails = form.querySelector('textarea[name="task"]');
 const other = taskType.lastElementChild;
-for (const title of document.querySelectorAll('.prices summary > span')) {
-  const service = title.textContent.trim();
-  taskType.add(new Option(title.dataset.request || service, service), other);
+for (const item of document.querySelectorAll('.prices article')) {
+  const title = item.querySelector('h3');
+  const service = title.dataset.value || title.textContent.trim();
+  const label = item.querySelector('.service-name').textContent.trim();
+  taskType.add(new Option(item.dataset.request || label, service), other);
 }
 
 // Keep the native picker, but let long service names wrap in the closed field.
@@ -64,7 +66,11 @@ form.addEventListener('submit', async event => {
     });
     if (!response.ok || response.redirected) throw new Error('Unconfirmed submission');
     const result = await response.json();
-    if (result.ok !== true) throw new Error('Unconfirmed submission');
+    // Formspree also signals success with a next URL. Keep our own destination.
+    const accepted = result.ok === true || typeof result.next === 'string';
+    if (!accepted || result.ok === false || result.error || result.errors?.length) {
+      throw new Error('Unconfirmed submission');
+    }
   } catch {
     unconfirmed.hidden = false;
     submit.disabled = false;
