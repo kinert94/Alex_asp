@@ -38,31 +38,55 @@ taskType.addEventListener('change', showTaskType);
 window.addEventListener('pageshow', showTaskType);
 form.addEventListener('reset', () => queueMicrotask(showTaskType));
 
-// Let the browser POST directly so Formspree can show verification or confirmation.
 const submit = form.querySelector('button[type=submit]');
-const pending = form.querySelector('[role=status]');
-let pendingTimer;
-function enableSubmission() {
-  clearTimeout(pendingTimer);
-  submit.disabled = false;
-  submit.textContent = 'Отправить заявку';
-}
-form.addEventListener('submit', event => {
+const unconfirmed = form.querySelector('[role=status]');
+const confirmation = document.querySelector('.confirmation');
+let redirectTimer;
+
+form.addEventListener('submit', async event => {
   if (submit.disabled) {
     event.preventDefault();
     return;
   }
-  pending.hidden = true;
+  // Only retry by native POST on an explicit second submission.
+  if (!unconfirmed.hidden || !window.fetch || !window.AbortController) return;
+  event.preventDefault();
   submit.disabled = true;
   submit.textContent = 'Отправляю…';
-  pendingTimer = setTimeout(() => {
-    enableSubmission();
-    pending.hidden = false;
-  }, 20000);
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 20000);
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      headers: {Accept: 'application/json'},
+      body: new URLSearchParams(new FormData(form)),
+      signal: controller.signal
+    });
+    if (!response.ok || response.redirected) throw new Error('Unconfirmed submission');
+    const result = await response.json();
+    if (result.ok !== true) throw new Error('Unconfirmed submission');
+  } catch {
+    unconfirmed.hidden = false;
+    submit.disabled = false;
+    submit.textContent = 'Повторить через Formspree';
+    return;
+  } finally {
+    clearTimeout(timeout);
+  }
+
+  form.reset();
+  confirmation.hidden = false;
+  confirmation.querySelector('a').focus({preventScroll:true});
+  redirectTimer = setTimeout(() => location.assign('thank-you.html'), 1000);
 });
-window.addEventListener('pageshow', () => {
-  enableSubmission();
-  pending.hidden = true;
+
+window.addEventListener('pagehide', () => clearTimeout(redirectTimer));
+window.addEventListener('pageshow', event => {
+  if (!event.persisted) return;
+  confirmation.hidden = true;
+  unconfirmed.hidden = true;
+  submit.disabled = false;
+  submit.textContent = 'Отправить заявку';
 });
 
 const backTop = document.querySelector('.back-top');

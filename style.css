@@ -262,3 +262,11 @@ footer{justify-content:space-between;border-top:1px solid var(--line);padding:30
 @media(min-width:801px) and (max-width:895px){
   .topics{max-width:26.4em}
 }
+
+.confirmation:not([hidden]){
+  position:fixed;inset:0;z-index:10;display:grid;place-items:center;
+  padding:20px;background:var(--paper);text-align:center;
+}
+.confirmation strong{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.04em}
+.confirmation p{color:var(--muted);margin:10px 0 20px}
+.confirmation a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:.2em}
