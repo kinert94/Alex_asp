@@ -41,58 +41,65 @@ window.addEventListener('pageshow', showTaskType);
 form.addEventListener('reset', () => queueMicrotask(showTaskType));
 
 const submit = form.querySelector('button[type=submit]');
-const unconfirmed = form.querySelector('[role=status]');
-const confirmation = document.querySelector('.confirmation');
-let redirectTimer;
+const returnKey = 'dunaeva.formspree.submittedAt';
 
-form.addEventListener('submit', async event => {
+// A normal navigation from Formspree is distinct from Back or a page reload.
+function handleFormReturn() {
+  let submittedAt;
+  try {
+    submittedAt = Number(sessionStorage.getItem(returnKey));
+    sessionStorage.removeItem(returnKey);
+  } catch {
+    // Storage can be disabled. Never block the native form submission.
+    return;
+  }
+  const elapsed = Date.now() - submittedAt;
+  const navigation = performance.getEntriesByType('navigation')[0];
+  if (!submittedAt || elapsed < 0 || elapsed > 10 * 60 * 1000 ||
+      navigation?.type !== 'navigate' || !document.referrer) return;
+  const source = new URL(document.referrer);
+  if (source.origin === new URL(form.action).origin &&
+      (source.pathname === '/' || source.pathname.startsWith('/thanks'))) {
+    location.replace('thank-you.html');
+  }
+}
+handleFormReturn();
+
+let unlockTimer;
+function unlockSubmit() {
+  clearTimeout(unlockTimer);
+  submit.disabled = false;
+  submit.textContent = 'Отправить заявку';
+}
+
+form.addEventListener('submit', event => {
   if (submit.disabled) {
     event.preventDefault();
     return;
   }
-  // Only retry by native POST on an explicit second submission.
-  if (!unconfirmed.hidden || !window.fetch || !window.AbortController) return;
-  event.preventDefault();
+  try {
+    sessionStorage.setItem(returnKey, String(Date.now()));
+  } catch {
+    // Direct POST still works without session storage.
+  }
+  // Give Formspree the GitHub Pages project path for its return link.
+  // Never send a URL containing query parameters.
+  if (!location.search && location.protocol === 'https:') {
+    const policy = document.createElement('meta');
+    policy.name = 'referrer';
+    policy.content = 'no-referrer-when-downgrade';
+    document.head.append(policy);
+  }
   submit.disabled = true;
   submit.textContent = 'Отправляю…';
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 20000);
-  try {
-    const response = await fetch(form.action, {
-      method: 'POST',
-      headers: {Accept: 'application/json'},
-      body: new URLSearchParams(new FormData(form)),
-      signal: controller.signal
-    });
-    if (!response.ok || response.redirected) throw new Error('Unconfirmed submission');
-    const result = await response.json();
-    // Formspree also signals success with a next URL. Keep our own destination.
-    const accepted = result.ok === true || typeof result.next === 'string';
-    if (!accepted || result.ok === false || result.error || result.errors?.length) {
-      throw new Error('Unconfirmed submission');
-    }
-  } catch {
-    unconfirmed.hidden = false;
-    submit.disabled = false;
-    submit.textContent = 'Повторить через Formspree';
-    return;
-  } finally {
-    clearTimeout(timeout);
-  }
-
-  form.reset();
-  confirmation.hidden = false;
-  confirmation.querySelector('a').focus({preventScroll:true});
-  redirectTimer = setTimeout(() => location.assign('thank-you.html'), 1000);
+  unlockTimer = setTimeout(unlockSubmit, 20000);
 });
 
-window.addEventListener('pagehide', () => clearTimeout(redirectTimer));
 window.addEventListener('pageshow', event => {
-  if (!event.persisted) return;
-  confirmation.hidden = true;
-  unconfirmed.hidden = true;
-  submit.disabled = false;
-  submit.textContent = 'Отправить заявку';
+  if (event.persisted) {
+    unlockSubmit();
+    try { sessionStorage.removeItem(returnKey); } catch {}
+  }
 });
 
 const backTop = document.querySelector('.back-top');
