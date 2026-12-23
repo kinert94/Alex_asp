@@ -16,34 +16,57 @@ document.addEventListener('keydown', event => {
 });
 
 const form = document.querySelector('form');
-const submit = form.querySelector('button');
-const error = form.querySelector('[role=alert]');
-form.addEventListener('submit', async event => {
-  event.preventDefault();
-  if (submit.disabled) return;
-  error.hidden = true;
+const taskType = form.querySelector('#task-type');
+const taskLabel = form.querySelector('#task-label');
+const other = taskType.lastElementChild;
+for (const title of document.querySelectorAll('.prices summary > span')) {
+  taskType.add(new Option(title.textContent.trim()), other);
+}
+
+// Keep the native picker, but let long service names wrap in the closed field.
+function showTaskType() {
+  const selected = taskType.selectedOptions[0];
+  taskType.nextElementSibling.textContent = selected.text;
+  taskLabel.textContent = selected === other ? 'Опишите задачу' : 'Задача';
+}
+taskType.disabled = false;
+taskType.closest('label').hidden = false;
+showTaskType();
+taskType.addEventListener('change', showTaskType);
+window.addEventListener('pageshow', showTaskType);
+form.addEventListener('reset', () => queueMicrotask(showTaskType));
+
+// Let the browser POST directly so Formspree can show verification or confirmation.
+const submit = form.querySelector('button[type=submit]');
+const pending = form.querySelector('[role=status]');
+let pendingTimer;
+function enableSubmission() {
+  clearTimeout(pendingTimer);
+  submit.disabled = false;
+  submit.textContent = 'Отправить заявку';
+}
+form.addEventListener('submit', event => {
+  if (submit.disabled) {
+    event.preventDefault();
+    return;
+  }
+  pending.hidden = true;
   submit.disabled = true;
   submit.textContent = 'Отправляю…';
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 20000);
-  try {
-    const response = await fetch(form.action, {
-      method: 'POST',
-      headers: {Accept: 'application/json'},
-      body: new FormData(form),
-      signal: controller.signal
-    });
-    if (!response.ok) throw new Error('Formspree');
-    form.reset();
-    location.assign('thank-you.html');
-  } catch {
-    error.hidden = false;
-  } finally {
-    clearTimeout(timeout);
-    submit.disabled = false;
-    submit.textContent = 'Отправить заявку';
-  }
+  pendingTimer = setTimeout(() => {
+    enableSubmission();
+    pending.hidden = false;
+  }, 20000);
 });
+window.addEventListener('pageshow', () => {
+  enableSubmission();
+  pending.hidden = true;
+});
+
+const backTop = document.querySelector('.back-top');
+new IntersectionObserver(([hero]) => {
+  backTop.hidden = hero.isIntersecting;
+}).observe(document.querySelector('.hero'));
 
 // Avoid recording local previews or the contents of the contact form.
 if (location.protocol === 'https:' && !['localhost', '127.0.0.1'].includes(location.hostname)) {
