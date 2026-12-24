@@ -13,8 +13,8 @@
   <meta property="og:url" content="https://alexandra-dunaeva-consulting.netlify.app/">
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=topics-static">
-  <script defer src="main.js?v=frame-test"></script>
+  <link rel="stylesheet" href="style.css?v=wheel-icons">
+  <script defer src="main.js?v=wheel-icons"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -111,69 +111,120 @@
   </section>
   <section id="services" class="services">
     <div class="wrap block">
-      <p class="label">Стоимость и сроки</p>
-      <h2>Услуги и форматы</h2>
-      <p class="scope">Начинаем с бесплатного разбора 30 минут — дальше выбираем формат под задачу.</p>
+      <div class="services-intro">
+        <p class="label">Стоимость и сроки</p>
+        <h2>Услуги и <em>форматы</em></h2>
+        <p class="scope">За 30&nbsp;минут бесплатно разберём вашу задачу и выберем формат работы.</p>
+        <a class="btn" href="#contact">Обсудить задачу <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+      <div class="wheel" aria-hidden="true"></div>
       <div class="prices">
         <article data-request="Финансовый директор на аутсорсе">
-          <div class="service-name">Аутсорс</div>
-          <div>
-            <h3>Финансовый директор на аутсорсе</h3>
-            <p>Ведение финансов: отчётность, бюджеты, KPI, поддержка решений собственника.</p>
-          </div>
-          <div class="fee"><b>от 200 000 ₽ / мес</b><small>от 1 месяца</small></div>
+          <details name="service">
+            <summary>
+              <svg class="service-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v16m0-12h4a1 1 0 0 1 1 1v11M1 21h22M7 7h1m3 0h1m-5 4h1m3 0h1m-4 10v-5h3v5"/></svg>
+              <span class="service-name">Финдиректор на аутсорсе</span>
+              <b class="fee">от 200 000 ₽ / мес</b>
+            </summary>
+            <div class="service-copy">
+              <h3>Финансовый директор на аутсорсе</h3>
+              <p>Ведение финансов: отчётность, бюджеты, KPI, поддержка решений собственника.</p>
+              <small>Срок — от 1 месяца</small>
+            </div>
+          </details>
         </article>
         <article>
-          <div class="service-name">Аудит</div>
-          <div>
-            <h3>Аудит отчётности и дорожная карта</h3>
-            <p>Погрузимся в цифры, процессы и метрики. Дадим оценку текущему состоянию бизнеса и сформируем понятный и чёткий план его оптимизации.</p>
-          </div>
-          <div class="fee"><b>70 000 – 150 000 ₽</b><small>1 неделя</small></div>
+          <details name="service">
+            <summary>
+              <svg class="service-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 10V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6M7 7h8M7 11h3m10 5a4 4 0 1 1-8 0 4 4 0 1 1 8 0Zm-1 3 3 3"/></svg>
+              <span class="service-name">Аудит</span>
+              <b class="fee">70 000 – 150 000 ₽</b>
+            </summary>
+            <div class="service-copy">
+              <h3>Аудит отчётности и дорожная карта</h3>
+              <p>Погрузимся в цифры, процессы и метрики. Дадим оценку текущему состоянию бизнеса и сформируем понятный и чёткий план его оптимизации.</p>
+              <small>Срок — 1 неделя</small>
+            </div>
+          </details>
         </article>
         <article>
-          <div class="service-name">Стратегия</div>
-          <div>
-            <h3>Построение стратегии развития</h3>
-            <p>Определим долгосрочное развитие компании в соответствии с миссией и целями собственника. Построим сценарии на 3, 5, 10 лет.</p>
-          </div>
-          <div class="fee"><b>100 000 – 250 000 ₽</b><small>2–3 недели</small></div>
+          <details name="service">
+            <summary>
+              <svg class="service-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 6-6m-2 2V5l4-4v3h3l-4 4z"/></svg>
+              <span class="service-name">Стратегия</span>
+              <b class="fee">100 000 – 250 000 ₽</b>
+            </summary>
+            <div class="service-copy">
+              <h3>Построение стратегии развития</h3>
+              <p>Определим долгосрочное развитие компании в соответствии с миссией и целями собственника. Построим сценарии на 3, 5, 10 лет.</p>
+              <small>Срок — 2–3 недели</small>
+            </div>
+          </details>
         </article>
         <article>
-          <div class="service-name">Запуск нового направления</div>
-          <div>
-            <h3 data-value="Запуск нового направления — расчёт эффективности">Расчёт эффективности</h3>
-            <p>Оценим экономическую целесообразность запуска нового направления и определим наилучшую стратегию развития.</p>
-          </div>
-          <div class="fee"><b>150 000 – 300 000 ₽</b><small>2–3 недели</small></div>
+          <details name="service">
+            <summary>
+              <svg class="service-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M7 4h13v13"/></svg>
+              <span class="service-name">Запуск нового направления</span>
+              <b class="fee">150 000 – 300 000 ₽</b>
+            </summary>
+            <div class="service-copy">
+              <h3 data-value="Запуск нового направления — расчёт эффективности">Расчёт эффективности</h3>
+              <p>Оценим экономическую целесообразность запуска нового направления и определим наилучшую стратегию развития.</p>
+              <small>Срок — 2–3 недели</small>
+            </div>
+          </details>
         </article>
         <article id="crisis" data-request="Антикризисное управление">
-          <div class="service-name">Антикризисное управление</div>
-          <div>
-            <h3>Антикризисное управление</h3>
-            <p>Оценим ситуацию по проблемному активу и определим план: оставить, продать, закрыть или перестроить.</p>
-          </div>
-          <div class="fee"><b>от 100 000 ₽</b><small>по ситуации</small></div>
+          <details name="service">
+            <summary>
+              <svg class="service-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 6v5c0 5 4 9 9 11 5-2 9-6 9-11V6ZM8 12l3 3 5-6"/></svg>
+              <span class="service-name">Антикризисное управление</span>
+              <b class="fee">от 100 000 ₽</b>
+            </summary>
+            <div class="service-copy">
+              <h3 data-value="Антикризисное управление">План действий для проблемного актива</h3>
+              <p>Оценим ситуацию по проблемному активу и определим план: оставить, продать, закрыть или перестроить.</p>
+              <small>Срок — по ситуации</small>
+            </div>
+          </details>
         </article>
         <article>
-          <div class="service-name">M&amp;A</div>
-          <div>
-            <h3 data-value="M&amp;A — подготовка к сделке">Подготовка к сделке</h3>
-            <p>Проведём оценку бизнеса, найдём синергии, оценим эффективность, due diligence, интеграция после сделки — от модели до процесса.</p>
-          </div>
-          <div class="fee"><b>по запросу</b><small>от 2 недель</small></div>
+          <details name="service">
+            <summary>
+              <svg class="service-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg>
+              <span class="service-name">M&amp;A</span>
+              <b class="fee">по запросу</b>
+            </summary>
+            <div class="service-copy">
+              <h3 data-value="M&amp;A — подготовка к сделке">Подготовка к сделке</h3>
+              <p>Проведём оценку бизнеса, найдём синергии, оценим эффективность, due diligence, интеграция после сделки — от модели до процесса.</p>
+              <small>Срок — от 2 недель</small>
+            </div>
+          </details>
         </article>
         <article id="consulting">
-          <div class="service-name">Консультация</div>
-          <div>
-            <h3>Разовая консультация</h3>
-            <p>Коротко и ёмко пройдёмся по вашему запросу и найдём решение, которое выведет бизнес на новый уровень.</p>
-          </div>
-          <div class="fee"><b>7 000 – 10 000 ₽</b><small>60 минут</small></div>
+          <details name="service">
+            <summary>
+              <svg class="service-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14a4 4 0 0 1-4 4h-7l-6 4v-5a4 4 0 0 1-2-3V8a4 4 0 0 1 4-4h11a4 4 0 0 1 4 4ZM7 9h9m-9 4h6"/></svg>
+              <span class="service-name">Консультация</span>
+              <b class="fee">7 000 – 10 000 ₽</b>
+            </summary>
+            <div class="service-copy">
+              <h3>Разовая консультация</h3>
+              <p>Коротко и ёмко пройдёмся по вашему запросу и найдём решение, которое выведет бизнес на новый уровень.</p>
+              <small>Срок — 60 минут</small>
+            </div>
+          </details>
         </article>
       </div>
     </div>
   </section>
+  <dialog class="service-info" aria-labelledby="service-info-title">
+    <button type="button" aria-label="Закрыть описание" autofocus>×</button>
+    <div class="service-info-content"></div>
+    <a class="btn" href="#contact">Обсудить задачу ↗</a>
+  </dialog>
   <section class="wrap block result" id="result">
     <div class="story">
       <p class="label">Результат работы</p>

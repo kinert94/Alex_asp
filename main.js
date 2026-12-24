@@ -148,3 +148,65 @@ if (location.protocol === 'https:' && !['localhost', '127.0.0.1'].includes(locat
   document.head.append(tag);
   ym(115163811, 'init', {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:false});
 }
+
+// Each price entry supplies one equal segment, its icon and its description.
+function buildServiceWheel() {
+  const wheel = document.querySelector('.wheel');
+  const dialog = document.querySelector('.service-info');
+  if (!dialog.showModal) return;
+  const items = [...document.querySelectorAll('.prices article')];
+  const step = 2 * Math.PI / items.length;
+  const point = (r, angle) => [r * Math.sin(angle), -r * Math.cos(angle)];
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '-210 -210 420 420');
+  const content = dialog.querySelector('.service-info-content');
+  const close = () => dialog.close();
+  dialog.querySelector('button').addEventListener('click', close);
+  dialog.querySelector('a').addEventListener('click', close);
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) close();
+  });
+
+  items.forEach((item, i) => {
+    const angle = step * i;
+    const start = angle - step / 2;
+    const end = angle + step / 2;
+    const segment = document.createElementNS(svg.namespaceURI, 'g');
+    const path = document.createElementNS(svg.namespaceURI, 'path');
+    path.setAttribute('d', `M${point(200,start)} A200 200 0 0 1 ${point(200,end)}
+      L${point(116,end)} A116 116 0 0 0 ${point(116,start)} Z`);
+    // Draw in the wheel's coordinate system, without a nested SVG viewport.
+    const icon = item.querySelector('.service-icon path').cloneNode(true);
+    const [x,y] = point(157,angle);
+    icon.setAttribute('transform', `translate(${x} ${y}) scale(1.5) translate(-12 -12)`);
+    segment.append(path, icon);
+    svg.append(segment);
+    const summary = item.querySelector('summary');
+    summary.setAttribute('aria-haspopup', 'dialog');
+    function openService(event) {
+      event.preventDefault();
+      const copy = item.querySelector('.service-copy').cloneNode(true);
+      copy.querySelector('h3').id = 'service-info-title';
+      content.replaceChildren(item.querySelector('.service-name').cloneNode(true), copy,
+        item.querySelector('.fee').cloneNode(true));
+      dialog.showModal();
+    }
+    for (const target of [segment, summary]) {
+      target.addEventListener('click', openService);
+      target.addEventListener('pointerenter', () => {
+        segment.classList.add('lit');
+        item.classList.add('lit');
+      });
+      target.addEventListener('pointerleave', () => {
+        segment.classList.remove('lit');
+        item.classList.remove('lit');
+      });
+    }
+  });
+  wheel.append(svg);
+  wheel.closest('.services').classList.add('with-wheel');
+}
+buildServiceWheel();
