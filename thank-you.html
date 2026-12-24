@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Спасибо — Александра Дунаева</title>
+<script src="theme.js"></script>
 <link rel="icon" href="assets/mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,6 +70,11 @@
     color: #8fa3bf;
   }
   .contacts a { color: #c9d6ea; }
+  [data-theme="light"] body { background: #f4f6fe; color: #131728; }
+  [data-theme="light"] .card { background: white; border-color: #dce0ec; }
+  [data-theme="light"] :is(p, .contacts) { color: #555c71; }
+  [data-theme="light"] .contacts a { color: #304beb; }
+  [data-theme="light"] .icon { color: white; }
 </style>
 </head>
 <body>

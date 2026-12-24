@@ -210,3 +210,22 @@ function buildServiceWheel() {
   wheel.closest('.services').classList.add('with-wheel');
 }
 buildServiceWheel();
+
+// Animate once on entry. Content stays visible without JS or observer support.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const element = entry.target;
+      reveal.unobserve(element);
+      if (entry.boundingClientRect.top < 0) continue;
+      element.classList.add('rise-in');
+      element.addEventListener('animationend', () => element.classList.remove('rise-in'), {once:true});
+    }
+  });
+  document.querySelectorAll(`
+    .logos, .tasks-intro, .questions > div, #services > .block,
+    .story, .outcomes > li, .experience .label, .experience h2,
+    .cases article, .cases-more, .contact > *
+  `).forEach(element => reveal.observe(element));
+}
