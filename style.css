@@ -180,20 +180,21 @@ footer{justify-content:space-between;border-top:1px solid var(--line);padding:30
 .scope{max-width:62ch;color:var(--muted);font-size:1.08rem;line-height:1.6;margin-bottom:38px;text-wrap:pretty}
 @media(max-width:800px){.scope{font-size:1rem;margin-bottom:28px}}
 
-/* Shortcuts to the questions, formats and experience below. */
+/* Hero topics */
 .hero{clip-path:inset(-50% -50% 0)}
 .topics{
   list-style:none;display:flex;flex-wrap:wrap;gap:8px;
   max-width:min(95%,36rem);padding:0;margin:0 0 24px;
   font-size:clamp(.875rem,1.07vw,1rem);font-weight:600;
 }
-.topics a{
+.topics li{
+  cursor:default;transition:color .2s,background .2s;
   display:block;padding:.36em .85em;border-radius:2em;
   background:#eaf0ff;color:#243cae;white-space:nowrap;
 }
-.topics a::before{content:'#';margin-right:.17em;color:#5a71ed}
-.topics a:hover,.topics a:focus-visible{background:var(--blue);color:white}
-.topics a:is(:hover,:focus-visible)::before{color:inherit}
+.topics li::before{content:'#';margin-right:.17em;color:#5a71ed}
+.topics li:is(:hover,:active){background:var(--blue);color:white}
+.topics li:is(:hover,:active)::before{color:inherit}
 .questions,.cases{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   column-gap:7%;margin:0;
@@ -219,7 +220,7 @@ footer{justify-content:space-between;border-top:1px solid var(--line);padding:30
   .header nav{left:46%}
   .header .telegram{padding-inline:14px}
   .topics{gap:6px;max-width:96%;font-size:.81rem}
-  .topics a{padding:.35em .6em}
+  .topics li{padding:.35em .6em}
   .lead{font-size:1rem}
 }
 @media(max-width:800px){
@@ -235,7 +236,7 @@ footer{justify-content:space-between;border-top:1px solid var(--line);padding:30
 }
 @media(max-width:520px){
   .topics{font-size:clamp(.75rem,3.25vw,.87rem);max-width:26.4em;gap:5px;margin-bottom:16px}
-  .topics a{padding:.34em .68em}
+  .topics li{padding:.34em .68em}
   .actions{margin-top:18px}
   .art{margin-top:36px;width:89%}
 }
@@ -250,7 +251,7 @@ footer{justify-content:space-between;border-top:1px solid var(--line);padding:30
   .art{width:57%;right:-6%}
 }
 @media(max-width:349px){
-  .topics a{padding-inline:.32em}
+  .topics li{padding-inline:.32em}
   .topics{column-gap:4px}
 }
 @media(min-width:801px) and (max-width:895px){
